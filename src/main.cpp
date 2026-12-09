@@ -116,13 +116,21 @@ void playGame(std::vector<Player>& players, int playerCount) {
             std::cout << "Diese Spalte ist voll. Bitte eine andere waehlen.\n";
             continue;
         }
+                // Nach jedem gültigen Zug prüfen, ob der aktuelle Spieler gewonnen hat
+        if (board.checkWin(player.getSymbol())) {
+            board.display();
+            std::cout << player.getName() << " hat gewonnen!\n";
+            // Sieg zählen (Grundlage für den späteren Highscore)
+            player.addWin();
+            return;
+        }
         // Zum nächsten Spieler wechseln; Modulo springt nach dem letzten wieder zum ersten
         current = (current + 1) % playerCount;
     }
 
     // Schleife endet, wenn das Feld voll ist
     board.display();
-    std::cout << "Das Spielfeld ist voll.\n";
+        std::cout << "Das Spielfeld ist voll.\n";
 }
 
 // Hauptprogramm: zeigt das Menü und führt die Auswahl aus
