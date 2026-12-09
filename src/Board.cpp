@@ -84,3 +84,41 @@ bool Board::isFull() const {
     }
     return true;
 }
+
+// Prüft für jedes Feld, ob von dort aus vier gleiche Symbole in einer Reihe liegen
+bool Board::checkWin(char symbol) const {
+    // Vier Richtungen als Schritte (Zeile, Spalte):
+    // waagerecht, senkrecht, diagonal nach unten rechts, diagonal nach oben rechts
+    const int dRow[] = {0, 1, 1, -1};
+    const int dCol[] = {1, 0, 1, 1};
+
+    // Jedes Feld des Spielfelds durchgehen
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < columns; c++) {
+            // Felder mit anderem Inhalt interessieren nicht
+            if (grid[r][c] != symbol) {
+                continue;
+            }
+            // Von diesem Feld aus in alle vier Richtungen schauen
+            for (int d = 0; d < 4; d++) {
+                // Das Startfeld zählt schon als erster Stein
+                int count = 1;
+                while (count < 4) {
+                    int nr = r + dRow[d] * count;
+                    int nc = c + dCol[d] * count;
+                    // Abbruch, wenn das Feld außerhalb liegt oder ein anderes Symbol enthält
+                    if (nr < 0 || nr >= rows || nc < 0 || nc >= columns || grid[nr][nc] != symbol) {
+                        break;
+                    }
+                    count++;
+                }
+                // Vier gleiche Steine in einer Reihe gefunden
+                if (count == 4) {
+                    return true;
+                }
+            }
+        }
+    }
+    // Keine Vierer-Reihe gefunden
+    return false;
+}
