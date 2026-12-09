@@ -28,6 +28,8 @@ public:
     bool placeToken(int column, char symbol);
     // Gibt das Spielfeld in der Konsole aus
     void display() const;
+        // Prüft, ob der Spieler mit diesem Symbol vier in einer Reihe hat
+    bool checkWin(char symbol) const;
     // Prüft, ob das ganze Feld voll ist (Grundlage für ein Unentschieden)
     bool isFull() const;
 };
